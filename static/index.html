@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OrderWeave — ops graph</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <circle cx="8" cy="10" r="3.2" fill="#e8a87c"/>
+            <circle cx="24" cy="10" r="3.2" fill="#4fd1c5"/>
+            <circle cx="16" cy="22" r="3.2" fill="#f07178"/>
+            <path d="M8 10 L24 10 L16 22 Z" fill="none" stroke="#d7deea" stroke-width="1.4"/>
+          </svg>
+        </span>
+        <div>
+          <div class="title">OrderWeave</div>
+          <div class="tagline">See the blast radius before you refund the catalog</div>
+        </div>
+      </div>
+      <div class="status" id="status">
+        <span class="pill dim" id="health-pill">connecting</span>
+        <span class="meta" id="stats-line">store offline</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="ask-panel">
+        <form id="ask-form" class="ask-form">
+          <label class="sr-only" for="question">Question</label>
+          <input id="question" name="question" type="text" autocomplete="off"
+                 placeholder="Ask why a SKU is failing — OrderWeave will walk the graph…" />
+          <button type="submit" id="ask-btn">Ask</button>
+        </form>
+        
+        <div class="chips" id="chips">
+          <button type="button" class="chip">为什么蓝色水壶最近退款变多？</button>
+          <button type="button" class="chip">Why have refunds for the blue kettle increased recently?</button>
+          <button type="button" class="chip">Which other SKUs share that batch?</button>
+          <button type="button" class="chip">哪个仓库的退款最多？</button>
+          <button type="button" class="chip">What does the quality refund policy say?</button>
+          <button type="button" class="chip">Show tickets about rust or leaks</button>
+        </div>
+        <div class="context-bar" id="context-bar">
+          <span class="muted">Session</span>
+          <span class="pill" id="ctx-sku">no SKU yet</span>
+          <span class="pill" id="ctx-batch">no batch yet</span>
+          <button type="button" class="linkish" id="ctx-clear">Clear</button>
+        </div>
+        <ol class="history" id="history"></ol>
+      </section>
+
+      <section class="result-panel">
+        <article class="card answer-card">
+          <header>
+            <h2>Answer</h2>
+            <span class="pill dim" id="intent-pill">idle</span>
+          </header>
+          <p class="answer" id="answer">Pick a chip or type a question. Traversals run against a persistent Relate store — the model does not invent SKUs or batches.</p>
+          <p class="answer rephrase hidden" id="rephrase"></p>
+        </article>
+
+        <article class="card">
+          <header><h2>Traversed path</h2></header>
+          <div class="paths" id="paths"><p class="muted">Paths will appear here after a question.</p></div>
+        </article>
+
+        <article class="card">
+          <header><h2>Node cards</h2></header>
+          <div class="nodes" id="nodes"><p class="muted">SKU, batch, ticket, warehouse and policy nodes land here.</p></div>
+        </article>
+
+        <article class="card graph-card">
+          <header>
+            <h2>Neighborhood</h2>
+            <span class="muted" id="graph-caption">graph view</span>
+          </header>
+          <svg id="graph" viewBox="0 0 760 420" role="img" aria-label="Graph neighborhood"></svg>
+          <div class="legend">
+            <span><i class="swatch sku"></i>SKU</span>
+            <span><i class="swatch batch"></i>Batch</span>
+            <span><i class="swatch ticket"></i>Ticket</span>
+            <span><i class="swatch order"></i>Order</span>
+            <span><i class="swatch warehouse"></i>Warehouse</span>
+            <span><i class="swatch supplier"></i>Supplier</span>
+            <span><i class="swatch policy"></i>Policy</span>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
