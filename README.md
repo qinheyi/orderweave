@@ -4,6 +4,8 @@ An e-commerce operations assistant that stores orders, SKUs, suppliers, warehous
 
 Built for the [Relate by Neo4j Hackathon](https://relate.devpost.com/) (topic: `relate`). Copyright 2026 Heyi Qin. Licensed under Apache-2.0.
 
+**Live demo:** [https://orderweave.vercel.app](https://orderweave.vercel.app) — try the Chinese/English question chips. The graph answers work with no API key.
+
 ## Flagship question
 
 > 为什么蓝色水壶最近退款变多？
@@ -55,7 +57,7 @@ pytest
 uvicorn orderweave.api:app --host 127.0.0.1 --port 8765
 ```
 
-Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Try the Chinese and English chips.
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/), or use the hosted demo at [https://orderweave.vercel.app](https://orderweave.vercel.app). Try the Chinese and English chips.
 
 ### HTTP
 
